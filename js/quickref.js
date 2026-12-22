@@ -8,8 +8,9 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     let data = { characters: [], classes: [] };
     let activeTab = 'characters';
-    let activeFilter = 'all';
-    let activeChapter = 'all';
+    let selectedRoutes = new Set();
+    let selectedChapters = new Set();
+    let selectedClassFilters = new Set();
 
     const CHAR_FILTERS = [
         { id: 'all', label: '全部路线' },
@@ -44,20 +45,34 @@ document.addEventListener('DOMContentLoaded', async function () {
             .replace(/"/g, '&quot;');
     }
 
+    function isActive(set, id) {
+        return id === 'all' ? set.size === 0 : set.has(id);
+    }
+
+    function toggleSet(set, id) {
+        if (id === 'all') {
+            set.clear();
+        } else if (set.has(id)) {
+            set.delete(id);
+        } else {
+            set.add(id);
+        }
+    }
+
     function renderFilters() {
         if (activeTab === 'characters') {
             const routeHtml = CHAR_FILTERS.map(f =>
-                `<button type="button" class="ov-cn-chip${activeFilter === f.id ? ' active' : ''}" data-group="route" data-filter="${f.id}">${f.label}</button>`
+                `<button type="button" class="ov-cn-chip${isActive(selectedRoutes, f.id) ? ' active' : ''}" data-group="route" data-filter="${f.id}">${f.label}</button>`
             ).join('');
             const chapterHtml = CHAR_CHAPTERS.map(f =>
-                `<button type="button" class="ov-cn-chip${activeChapter === f.id ? ' active' : ''}" data-group="chapter" data-filter="${f.id}">${f.label}</button>`
+                `<button type="button" class="ov-cn-chip${isActive(selectedChapters, f.id) ? ' active' : ''}" data-group="chapter" data-filter="${f.id}">${f.label}</button>`
             ).join('');
             filtersEl.innerHTML =
                 `<div class="ov-cn-filter-row"><span class="ov-cn-filter-label">路线：</span>${routeHtml}</div>` +
                 `<div class="ov-cn-filter-row"><span class="ov-cn-filter-label">章节：</span>${chapterHtml}</div>`;
         } else {
             const classHtml = CLASS_FILTERS.map(f =>
-                `<button type="button" class="ov-cn-chip${activeFilter === f.id ? ' active' : ''}" data-group="class" data-filter="${f.id}">${f.label}</button>`
+                `<button type="button" class="ov-cn-chip${isActive(selectedClassFilters, f.id) ? ' active' : ''}" data-group="class" data-filter="${f.id}">${f.label}</button>`
             ).join('');
             filtersEl.innerHTML = `<div class="ov-cn-filter-row"><span class="ov-cn-filter-label">筛选：</span>${classHtml}</div>`;
         }
@@ -66,10 +81,12 @@ document.addEventListener('DOMContentLoaded', async function () {
             btn.addEventListener('click', function () {
                 const group = this.getAttribute('data-group');
                 const val = this.getAttribute('data-filter');
-                if (group === 'chapter') {
-                    activeChapter = val;
+                if (group === 'route') {
+                    toggleSet(selectedRoutes, val);
+                } else if (group === 'chapter') {
+                    toggleSet(selectedChapters, val);
                 } else {
-                    activeFilter = val;
+                    toggleSet(selectedClassFilters, val);
                 }
                 renderFilters();
                 renderTable();
@@ -77,32 +94,59 @@ document.addEventListener('DOMContentLoaded', async function () {
         });
     }
 
+    function matchSingleRoute(ch, id) {
+        if (id === 'L') return ch.includes('秩序线') || ch.includes('(L');
+        if (id === 'N') return ch.includes('中立线') || ch.includes('N)');
+        if (id === 'C') return ch.includes('混沌线') || ch.includes('C)');
+        if (id === 'common') return !ch.includes('秩序线') && !ch.includes('中立线') && !ch.includes('混沌线');
+        return true;
+    }
+
+    function matchSingleChapter(ch, mainOnly, id) {
+        if (id === 'ch1') return mainOnly.includes('第1章');
+        if (id === 'ch2') return mainOnly.includes('第2章');
+        if (id === 'ch3') return mainOnly.includes('第3章');
+        if (id === 'ch4') return mainOnly.includes('第4章');
+        if (id === 'coda') return ch.includes('CODA');
+        return true;
+    }
+
     function matchCharFilter(row) {
         const ch = row.chapter || '';
-        // Route filter
-        if (activeFilter === 'L' && !(ch.includes('秩序线') || ch.includes('(L'))) return false;
-        if (activeFilter === 'N' && !(ch.includes('中立线') || ch.includes('N)'))) return false;
-        if (activeFilter === 'C' && !(ch.includes('混沌线') || ch.includes('C)'))) return false;
-        if (activeFilter === 'common' && (ch.includes('秩序线') || ch.includes('中立线') || ch.includes('混沌线'))) return false;
-        // Chapter filter (note: exclude "CODA 第1章/第2章/第3章" when filtering main chapters 1-3)
-        const mainOnly = ch.replace(/CODA\s*第\d章/g, '');
-        if (activeChapter === 'ch1' && !mainOnly.includes('第1章')) return false;
-        if (activeChapter === 'ch2' && !mainOnly.includes('第2章')) return false;
-        if (activeChapter === 'ch3' && !mainOnly.includes('第3章')) return false;
-        if (activeChapter === 'ch4' && !mainOnly.includes('第4章')) return false;
-        if (activeChapter === 'coda' && !ch.includes('CODA')) return false;
+        if (selectedRoutes.size > 0) {
+            let ok = false;
+            for (const id of selectedRoutes) {
+                if (matchSingleRoute(ch, id)) { ok = true; break; }
+            }
+            if (!ok) return false;
+        }
+        if (selectedChapters.size > 0) {
+            const mainOnly = ch.replace(/CODA\s*第\d章/g, '');
+            let ok = false;
+            for (const id of selectedChapters) {
+                if (matchSingleChapter(ch, mainOnly, id)) { ok = true; break; }
+            }
+            if (!ok) return false;
+        }
+        return true;
+    }
+
+    function matchSingleClassFilter(ob, tr, id) {
+        if (id === 'shop') return ob.includes('商店购买');
+        if (id === 'craft') return ob.includes('合成配方');
+        if (id === 'drop') return ob.includes('敌人掉落');
+        if (id === 'trait') return Boolean(tr && tr !== '—' && tr !== '-');
         return true;
     }
 
     function matchClassFilter(row) {
+        if (selectedClassFilters.size === 0) return true;
         const ob = row.obtain || '';
         const tr = row.trait || '';
-        if (activeFilter === 'all') return true;
-        if (activeFilter === 'shop') return ob.includes('商店购买');
-        if (activeFilter === 'craft') return ob.includes('合成配方');
-        if (activeFilter === 'drop') return ob.includes('敌人掉落');
-        if (activeFilter === 'trait') return tr && tr !== '—' && tr !== '-';
-        return true;
+        for (const id of selectedClassFilters) {
+            if (matchSingleClassFilter(ob, tr, id)) return true;
+        }
+        return false;
     }
 
     function renderTable() {
@@ -166,8 +210,9 @@ document.addEventListener('DOMContentLoaded', async function () {
     tabButtons.forEach(btn => {
         btn.addEventListener('click', function () {
             activeTab = this.getAttribute('data-tab');
-            activeFilter = 'all';
-            activeChapter = 'all';
+            selectedRoutes.clear();
+            selectedChapters.clear();
+            selectedClassFilters.clear();
             tabButtons.forEach(b => b.classList.toggle('active', b === this));
             renderFilters();
             renderTable();
