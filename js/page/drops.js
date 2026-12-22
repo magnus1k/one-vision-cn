@@ -4,7 +4,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const obtainsJson = 'data/obtains.json',
         weaponsJson = 'data/weapons.json',
         armorJson = 'data/armor.json',
-        sundriesJson = 'data/sundries.json';
+        sundriesJson = 'data/sundries.json',
+        dropsZhJson = 'data/drops_zh.json';
 
     fetchJSON(obtainsJson).then(items => {
         items = items.filter((rows) => (rows['obtained'] && (/Dropped by|Stolen from/).test(rows['obtained'])));
@@ -34,6 +35,7 @@ document.addEventListener('DOMContentLoaded', function() {
         };
         let randoms = [];
         let itemList = [];
+        let dropsZh = { areas: {}, targets: {} };
 
         items.forEach( (item) => {
             let obtainWays = item.obtained.split(' | ');
@@ -217,6 +219,7 @@ document.addEventListener('DOMContentLoaded', function() {
             itemList = await fetchJSON(weaponsJson);
             itemList = itemList.concat(await fetchJSON(armorJson));
             itemList = itemList.concat(await fetchJSON(sundriesJson));
+            dropsZh = await fetchJSON(dropsZhJson);
 
             for (const key in campaign) {
                 if (campaign[key].length) {
@@ -290,11 +293,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 area.classList.add('area');
                 if (drop.hg)
                     area.innerHTML += '<i class="hg">&nbsp;</i>';
-                area.innerHTML += drop.area === 'a' ? '—' : drop.area;
+                area.innerHTML += drop.area === 'a' ? '—' : (dropsZh.areas[drop.area] || drop.area);
                 let target = document.createElement('td');
                 target.classList.add('target');
                 target.innerHTML += '<i class="' + (drop.source === 'd' ? 'drop' : 'steal') + '">' + (drop.rank ? drop.rank : '&nbsp;') + '</i>';
-                target.innerHTML += drop.target;
+                target.innerHTML += dropsZh.targets[drop.target] || drop.target;
                 if (drop.level)
                     target.innerHTML += '<small>Lv.' + drop.level + '</small>';
                 let loot = document.createElement('td');
