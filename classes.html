@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <title>职业 - 皇家骑士团 One Vision 资料库</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="shortcut icon" type="image/x-icon" href="img/icon-shortcut.png"/>
+    <link rel="stylesheet" href="css/app.css" type="text/css"/>
+    <script src="js/formula.js" type="text/javascript"></script>
+    <script src="js/data.js" type="text/javascript"></script>
+    <script src="js/data_functions.js" type="text/javascript"></script>
+    <script src="js/tooltips.js" type="text/javascript"></script>
+    <script src="js/app.js" type="text/javascript"></script>
+</head>
+
+<body>
+
+    <div class="page-classes">
+        <div class="ov-main-container container">
+            <div class="ov-banner">
+                <h1>职业</h1>
+            </div>
+            <div class="ov-content">
+                <div class="ov-item-list">
+                    <div id="stickyTrigger"></div>
+                    <table id="stickyHeader" class="sticky fixed">
+                        <thead>
+                        <tr>
+                            <th>职业</th>
+                            <th></th>
+                            <th>移动</th>
+                            <th>跳跃</th>
+                            <th>RT</th>
+                            <th>防具</th>
+                            <th>魔法</th>
+                        </tr>
+                        </thead>
+                    </table>
+                    <table id="itemList">
+                        <thead>
+                        <tr class="divide-header">
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                    </table>
+
+                    <!--<div id="loading">-->
+                    <!--<div class="frame">-->
+                    <!--<span id="progress"></span>-->
+                    <!--</div>-->
+                    <!--</div>-->
+                </div>
+            </div>
+
+            <div class="ov-navigation">
+                <div class="accordion-content">
+                    <ul>
+                        <li><a href="weapons.html"><img src="img/icons/equip-sword2h.png">武器</a></li>
+                        <li><a href="armor.html"><img src="img/icons/equip-armorheavy.png">防具</a></li>
+                        <li><a href="sundries.html"><img src="img/icons/item-consumable.png">道具/杂项</a></li>
+                        <li><a href="characters.html"><img src="img/icons/category-character.png">角色</a></li>
+                        <li class="active"><a href="classes.html"><img src="img/icons/category-class.png">职业</a></li>
+                        <li><a href="skills.html"><img src="img/icons/category-skill.png">技能</a></li>
+                        <li><a href="abilities.html"><img src="img/icons/category-ability.png">必杀技/特技</a></li>
+                        <hr>
+                        <li><a href="tarot.html"><img src="img/icons/category-tarot.png">塔罗牌问答</a></li>
+                        <li><a href="drops.html"><img src="img/icons/item-treasure.png">掉落表</a></li>
+                        <li><a href="cheats.html"><img src="img/icons/category-cheat.png">金手指</a></li>
+                        <li><a href="calculator.html"><img src="img/icons/category-calculator.png">伤害计算器</a></li>
+                        <hr>
+                        <li><a href="installation.html"><img src="img/icons/icon-installation.png">安装指南</a></li>
+                    </ul>
+                </div>
+                <button class="accordion-title"><i></i></button>
+            </div>
+        </div>
+
+        <div id="sidePanel" class="classes-panel">
+            <div class="panel">
+                <button id="panelClose"></button>
+                <div class="content">
+                    <div class="title">
+                        <h2>—</h2>
+                        <div class="subtitle">
+                            <span class="icon"><img src=""></span><span><i>—</i></span>
+                        </div>
+                    </div>
+                    <div class="stats-top">
+                        <div class="basic">
+                            <div>
+                                <ul>
+                                    <li><span>移动: </span><b class="move">—</b></li>
+                                    <li><span>跳跃: </span><b class="jump">—</b></li>
+                                </ul>
+                            </div>
+                            <div class="text-right">
+                                <ul>
+                                    <li><span>特性: </span><b class="perk">—</b></li>
+                                    <li><span>职业 RT: </span><b class="rtpenalty">—</b></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <ul>
+                                    <li class="movecost"><span>每格移动 RT 消耗: </span><b>—</b></li>
+                                    <li class="spellreq"><span>魔法等级需求: </span><b>—</b></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="stats-bottom">
+                        <span>每 10 级属性成长:</span>
+                        <div>
+                            <div>
+                                <ul class="stats">
+                                    <li><span>ATK: </span><b>—</b></li>
+                                    <li class="defense"><span>DEF: </span><b>—</b></li>
+                                    <li><span>HP: </span><b>—</b></li>
+                                    <li><span>MP: </span><b>—</b></li>
+                                </ul>
+                                <ul class="ov-accordion info">
+                                    <li>
+                                        <button class="accordion-title">衍生属性</button>
+                                        <div class="accordion-content">
+                                            <ul>
+                                                <li>重型物理攻击<b></b></li>
+                                                <li>轻型物理攻击<b></b></li>
+                                                <li>专注物理攻击<b></b></li>
+                                                <li>盾击攻击<b></b></li>
+                                                <li>物理韧性<b></b></li>
+                                                <li>物理命中<b></b></li>
+                                                <li>物理回避<b></b></li>
+                                                <li class="spacer"></li>
+                                                <li>魔法威力<b></b></li>
+                                                <li>魔法抗性<b></b></li>
+                                                <li>弹道魔法命中<b></b></li>
+                                                <li>弹道魔法回避<b></b></li>
+                                                <li>异常魔法命中<b></b></li>
+                                                <li>异常魔法回避<b></b></li>
+                                                <li>幻术魔法回避<b></b></li>
+                                                <li>凝视魔法回避<b></b></li>
+                                                <li>印记魔法命中<b></b></li>
+                                                <li>印记魔法回避<b></b></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="text-right">
+                                <ul class="stats">
+                                    <li><span>STR: </span><b>—</b></li>
+                                    <li><span>VIT: </span><b>—</b></li>
+                                    <li><span>DEX: </span><b>—</b></li>
+                                    <li><span>AGI: </span><b>—</b></li>
+                                    <li><span>AVD: </span><b>—</b></li>
+                                    <li><span>INT: </span><b>—</b></li>
+                                    <li><span>MND: </span><b>—</b></li>
+                                    <li><span>RES: </span><b>—</b></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="stats-extra">
+                        <span>可装备类型:</span>
+                        <div class="equipment">
+                            <table class="melee">
+                                <tr>
+                                    <td>
+                                        <span>近战: </span>
+                                    </td>
+                                    <td>
+                                        <ul></ul>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class="ranged">
+                                <tr>
+                                    <td>
+                                        <span>远程: </span>
+                                    </td>
+                                    <td>
+                                        <ul></ul>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class="shield">
+                                <tr>
+                                    <td>
+                                        <span>盾牌: </span>
+                                    </td>
+                                    <td>
+                                        <ul></ul>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class="armor">
+                                <tr>
+                                    <td>
+                                        <span>防具: </span>
+                                    </td>
+                                    <td>
+                                        <ul></ul>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class="accessory">
+                                <tr>
+                                    <td>
+                                        <span>饰品: </span>
+                                    </td>
+                                    <td>
+                                        <ul></ul>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <ul class="restriction">
+                        </ul>
+                        <ul class="innate">
+                            <li><span>自带近战: </span><b class="innmelee">—</b></li>
+                            <li><span>自带远程: </span><b class="innranged">—</b></li>
+                        </ul>
+                        <ul class="classmark">
+                            <li><span>转职证: </span><b>—</b></li>
+                        </ul>
+                    </div>
+                    <hr>
+                    <div class="spells magic">
+                        <ul class="ov-accordion">
+                            <li>
+                                <button class="accordion-title">魔法列表</button>
+                                <div class="accordion-content">
+                                    <ul>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="skills magic">
+                        <ul class="ov-accordion">
+                            <li>
+                                <button class="accordion-title">技能列表</button>
+                                <div class="accordion-content">
+                                    <ul>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="race class">
+                        <ul class="ov-accordion">
+                            <li>
+                                <button class="accordion-title">可用种族/角色</button>
+                                <div class="accordion-content">
+                                    <ul>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="auction magic">
+                        <ul class="ov-accordion">
+                            <li>
+                                <button class="accordion-title">拍卖产物</button>
+                                <div class="accordion-content">
+                                    <ul>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="notes">
+                        <table>
+                            <tr>
+                                <td>
+                                    <span>备注: </span>
+                                </td>
+                                <td>
+                                    <small><i><b>—</b></i></small>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="js/page/classes.js" type="text/javascript"></script>
+
+</body>
+</html>

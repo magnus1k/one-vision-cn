@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <title>安装指南 - 皇家骑士团 One Vision 资料库</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="shortcut icon" type="image/x-icon" href="img/icon-shortcut.png"/>
+    <link rel="stylesheet" href="css/app.css" type="text/css"/>
+    <script src="js/app.js" type="text/javascript"></script>
+</head>
+
+<body>
+
+<div class="page-installation">
+    <div class="ov-main-container container">
+        <div class="ov-banner">
+            <h1>安装指南</h1>
+        </div>
+        <div class="ov-content">
+            <div class="ov-cn-callout">
+                <h3>简体中文汉化补丁安装说明</h3>
+                <p>如需在《皇家骑士团：命运之轮》One Vision v1.11d 美版（<code>ULUS10565</code>）上应用简体中文汉化补丁，请使用我们的开源自动化汉化补丁工具：<a href="https://github.com/magnus1k/tactics-ogre-usa-cn-patcher" target="_blank" rel="noopener">tactics-ogre-usa-cn-patcher</a>。</p>
+                <ul>
+                    <li>先按照下方指南准备好已打好 One Vision v1.11d 补丁的美版 ISO（游戏编号 <code>ULUS10565</code>），或按仓库说明准备对应源镜像。</li>
+                    <li>前往 <a href="https://github.com/magnus1k/tactics-ogre-usa-cn-patcher" target="_blank" rel="noopener">GitHub 项目页</a> 下载最新版本的汉化补丁工具，按照 README 步骤生成简体中文版 ISO。</li>
+                    <li><b>PPSSPP 模拟器重要提示：</b>为避免中文点阵字体在 PPSSPP 中出现模糊、残缺或 Mipmap 贴图异常，请在 PPSSPP 的 <code>compat.ini</code> 文件中添加（或确认已包含）以下配置：
+<pre>[FakeMipmapChange]
+ULUS10565 = true</pre>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <p>如果你使用的是 PPSSPP 模拟器，或其他支持直接以文件夹形式运行游戏文件的模拟器，请使用第一种方法。它更简单快捷，只需常规软件即可完成，几乎适用于所有能运行模拟器的设备。</p>
+                <p>如果你在 PSP 实机或仅支持从 ISO 镜像运行游戏的模拟器上游玩，请使用第二种方法。</p>
+            </div>
+            <ul class="ov-accordion">
+                <li>
+                    <button class="accordion-title">PPSSPP 文件夹安装法</button>
+                    <div class="accordion-content">
+                        <div>
+                            所需软件：
+                            <ul>
+                                <li>
+                                    用于复制解压后文件的文件管理器（本指南以 Android 端的 Solid Explorer 为例）
+                                </li>
+                                <li>
+                                    任意支持解压 <b>.iso</b> 和 <b>.7z</b> 文件的压缩软件<br>
+                                    本指南在 Android 端使用 7Z 解压工具；在 Windows、Linux 或 Mac 上可以使用 PeaZip、7-Zip 等任意同类软件
+                                </li>
+                            </ul>
+                            <ol style="margin-top:30px;">
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/ppsspp_01.jpg">
+                                    </div>
+                                    <p>先将游戏原版 ISO 和 Mod 压缩包放在同一个文件夹中（并非强制，但操作起来更方便）。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/ppsspp_02.jpg">
+                                        <img src="img/installation/ppsspp_03.jpg">
+                                    </div>
+                                    <p>点击游戏 ISO 文件，选择“Attempt Extract（尝试解压）”，然后选择“Extract here（解压到当前位置）”。</p>
+                                    <p class="blue"><small><i>如果是从旧版本 Mod 升级，可以跳过此步骤，直接使用现有的游戏文件夹。</i></small></p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/ppsspp_04.jpg">
+                                    </div>
+                                    <p>用同样的方法解压 Mod 压缩包，之后你会得到两个文件夹：一个是游戏本体文件，一个是 Mod 文件。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/ppsspp_05.jpg">
+                                    </div>
+                                    <p>关闭 7Z 解压软件，打开你的文件管理器并进入刚才所在的目录。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/ppsspp_06.jpg">
+                                    </div>
+                                    <p>打开 Mod 文件夹，长按 <code>PSP_GAME</code> 文件夹直到弹出底部操作菜单，点击复制图标。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/ppsspp_07.jpg">
+                                    </div>
+                                    <p>返回上一级目录，打开游戏本体文件夹，你会看到里面也有一个 <code>PSP_GAME</code> 文件夹。点击“粘贴”。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/ppsspp_08.jpg">
+                                        <img src="img/installation/ppsspp_09.jpg">
+                                    </div>
+                                    <p>当提示是否合并文件夹时，勾选“记住（Remember）”，然后点击“合并（Merge）”。</p>
+                                    <p>接着提示是否覆盖文件时，勾选“记住（Remember）”，然后点击“替换/保留新文件（New）”。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/ppsspp_10.jpg">
+                                    </div>
+                                    <p>现在返回并再次打开 Mod 文件夹，进入与你游戏版本对应的数据安装修正（Data Install）文件夹。</p>
+                                    <p>如果不确定自己拥有的版本，可以先在 PPSSPP 中加载 ISO，在游戏列表长按游戏图标进入信息界面：美版会显示 <code>ULUS10565</code>，欧版会显示 <code>ULES01500</code>。</p>
+                                    <p class="blue"><small><i>如果是从旧版本 Mod 升级，无需重复应用数据安装修正，可直接跳过本步骤及接下来的两个步骤。</i></small></p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/ppsspp_11.jpg">
+                                        <img src="img/installation/ppsspp_12.jpg">
+                                    </div>
+                                    <p>进入后可以看到另一个 <code>PSP_GAME</code> 文件夹。长按复制它，再次回到游戏本体文件夹并粘贴到此处。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/ppsspp_13.jpg">
+                                        <img src="img/installation/ppsspp_14.jpg">
+                                    </div>
+                                    <p>同样选择合并文件夹并覆盖原有文件。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/ppsspp_15.jpg">
+                                    </div>
+                                    <p>为了更方便地将游戏添加到 PPSSPP，现在可以把除游戏本体文件夹以外的文件全部删除。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/ppsspp_16.jpg">
+                                    </div>
+                                    <p>打开 PPSSPP，切换到“游戏（Games）”标签页并点击“浏览（Browse）”。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/ppsspp_17.jpg">
+                                        <img src="img/installation/ppsspp_18.jpg">
+                                    </div>
+                                    <p>定位到存放游戏文件夹的目录，点击“使用此文件夹（Use this folder）”并授予 PPSSPP 访问权限。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/ppsspp_19.jpg">
+                                    </div>
+                                    <p>全部完成，现在可以启动游戏了！</p>
+                                    <p>为获得最佳视觉体验，建议同时搭配 Sirbagsalot 制作的 <a href="https://forums.ppsspp.org/showthread.php?tid=26100" target="_blank"><b>高清 UI 材质包</b></a>。</p>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <ul class="ov-accordion">
+                <li>
+                    <button class="accordion-title">ISO 镜像打包法</button>
+                    <div class="accordion-content">
+                        <div>所需软件：
+                            <ul>
+                                <li>
+                                    此方法需要使用 <a href="https://www.romhacking.net/utilities/1218/" target="_blank"><b>UMDGen</b></a>。它是 Windows 软件，也有用户通过 Wine 在 Linux 或 Mac 上成功运行（作者本人未实测）。<br>
+                                    此外，部分 ISO 编辑软件也可完成同样操作。根据经验 UltraISO 可以正常工作，但它是付费软件，如果仅为此用途并不推荐购买。
+                                </li>
+                                <li>
+                                    另外还需要任意支持解压 7z 文件的压缩软件（如 7-Zip）。
+                                </li>
+                            </ul>
+                            <ol style="margin-top:30px;">
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/iso_01.jpg">
+                                    </div>
+                                    <p>先将 Mod 压缩包解压到一个单独的文件夹中。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/iso_02.jpg">
+                                    </div>
+                                    <p>启动 UMDGen 并打开你的游戏 ISO 镜像。</p>
+                                    <p class="blue"><small><i>如果手头已有旧版 Mod 的 ISO 镜像，可以直接在其基础上更新，无需重新准备干净的原版镜像。</i></small></p>
+                                    <p class="red"><small><i>如果 UMDGen 无法启动，请在开始菜单右键点击“此电脑/我的电脑” ->“属性”->“高级系统设置”->“高级”标签页下的“性能 - 设置”->“数据执行保护（DEP）”，切换为“为除下列选定程序之外的所有程序和服务启用 DEP”，然后点击“添加”选中 UMDGen 即可。打包完成后可恢复原设置。</i></small></p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/iso_03.jpg">
+                                    </div>
+                                    <p>打开镜像后，确认当前位于镜像根目录，并在右侧窗口中能看到 <code>PSP_GAME</code> 文件夹。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/iso_04.jpg">
+                                        <img src="img/installation/iso_05.jpg">
+                                    </div>
+                                    <p>打开解压好的 Mod 文件夹，将其中的 <code>PSP_GAME</code> 文件夹直接拖拽到 UMDGen 窗口中。</p>
+                                    <p>当提示是否覆盖已有文件时，点击“全部选是（Yes to all）”。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/iso_06.jpg">
+                                    </div>
+                                    <p>接着打开与你游戏版本对应的数据安装修正（Data Install）文件夹。</p>
+                                    <p>如果不确定版本，可以在 UMDGen 中切换到“UMD Properties”标签页查看“Disc name”中的游戏编号，确认后再切回“Explorer”标签页。</p>
+                                    <p class="blue"><small><i>如果是从旧版本 Mod 升级，无需重复应用数据安装修正，可直接跳过本步骤及下一步。</i></small></p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/iso_07.jpg">
+                                        <img src="img/installation/iso_08.jpg">
+                                    </div>
+                                    <p>在数据安装修正文件夹内可以看到另一个 <code>PSP_GAME</code> 文件夹。将其拖拽到 UMDGen 窗口中，并在询问覆盖时点击“全部选是（Yes to all）”。</p>
+                                </li>
+                                <li>
+                                    <div class="ov-gallery">
+                                        <img src="img/installation/iso_09.jpg">
+                                        <img src="img/installation/iso_10.jpg">
+                                    </div>
+                                    <p>点击菜单栏“File -> Save as -> Uncompressed (*.iso)”。<br>选择保存位置并输入便于识别的新文件名（建议附带 Mod 版本号）。</p>
+                                    <p>现在你就可以在任意模拟器或支持加载镜像的 PSP 实机上运行该 ISO 镜像了。</p>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="ov-navigation">
+        <div class="accordion-content">
+            <ul>
+                <li><a href="weapons.html"><img src="img/icons/equip-sword2h.png">武器</a></li>
+                <li><a href="armor.html"><img src="img/icons/equip-armorheavy.png">防具</a></li>
+                <li><a href="sundries.html"><img src="img/icons/item-consumable.png">道具/杂项</a></li>
+                <li><a href="characters.html"><img src="img/icons/category-character.png">角色</a></li>
+                <li><a href="classes.html"><img src="img/icons/category-class.png">职业</a></li>
+                <li><a href="skills.html"><img src="img/icons/category-skill.png">技能</a></li>
+                <li><a href="abilities.html"><img src="img/icons/category-ability.png">必杀技/特技</a></li>
+                <hr>
+                <li><a href="tarot.html"><img src="img/icons/category-tarot.png">塔罗牌问答</a></li>
+                <li><a href="drops.html"><img src="img/icons/item-treasure.png">掉落表</a></li>
+                <li><a href="cheats.html"><img src="img/icons/category-cheat.png">金手指</a></li>
+                <li><a href="calculator.html"><img src="img/icons/category-calculator.png">伤害计算器</a></li>
+                <hr>
+                <li class="active"><a href="installation.html"><img src="img/icons/icon-installation.png">安装指南</a></li>
+            </ul>
+        </div>
+        <button class="accordion-title"><i></i></button>
+    </div>
+</div>
+
+</body>
+</html>
