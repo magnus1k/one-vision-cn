@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap");
 @font-face {
   font-family: 'JupiterPro-Condensed';
   src: url('../fonts/JupiterPro-Condensed.woff2') format('woff2'), url('../fonts/JupiterPro-Condensed.woff') format('woff');
@@ -13,7 +14,7 @@
   font-display: swap;
 }
 html {
-  font-family: BenguiatITC-Condensed, "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: BenguiatITC-Condensed, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
   background-color: #333;
   color: #333;
   font-size: 18px;
@@ -42,7 +43,7 @@ body {
   max-width: 960px;
 }
 .ov-main-container .ov-banner h1 {
-  font-family: JupiterPro-Condensed, "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: JupiterPro-Condensed, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
   text-align: center;
   margin: 40px 0 20px;
   text-transform: uppercase;
@@ -69,7 +70,7 @@ body {
   padding-bottom: 40px;
 }
 .page-home .ov-main-container .ov-banner h1 {
-  font-family: JupiterPro-Condensed, "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: JupiterPro-Condensed, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
   font-size: 3rem;
   margin: 60px 0 40px;
 }
@@ -168,7 +169,7 @@ body {
   outline-offset: -3px;
 }
 .ov-navigation .accordion-title i {
-  font-family: BenguiatITC-Condensed, "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: BenguiatITC-Condensed, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
   display: none;
   position: absolute;
   background-color: #eee;
@@ -327,7 +328,7 @@ button {
 button.ov-btn {
   background-color: rgba(255, 255, 255, 0.4);
   color: #333;
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 0.625rem;
   font-weight: bold;
   text-shadow: 0 0 6px white;
@@ -712,7 +713,7 @@ ol li:before {
   position: relative;
 }
 .ov-accordion > li .accordion-title {
-  font-family: BenguiatITC-Condensed, "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: BenguiatITC-Condensed, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
   display: block;
   position: relative;
   width: 100%;
@@ -2923,7 +2924,7 @@ ol li:before {
 }
 .page-tarot #tarotSimulator > li .accordion-content > div .ov-tarot-container > div .tarot-info select {
   background-color: #f2f0ed;
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-weight: bold;
   width: 100%;
   padding: 5px 10px;
@@ -2933,7 +2934,7 @@ ol li:before {
 }
 .page-tarot #tarotSimulator > li .accordion-content > div .ov-tarot-container > div .tarot-info select option {
   background-color: #f2f0ed;
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 .page-tarot #tarotSimulator > li .accordion-content > div .ov-tarot-container > div .tarot-info .question {
   font-weight: bold;
@@ -3095,7 +3096,7 @@ ol li:before {
 }
 .page-drops .ov-accordion > li .accordion-content > div table tbody td.target i,
 .page-drops .ov-accordion > li .accordion-content > div table tbody td.area i {
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   color: #ff4630;
   display: inline-block;
   position: relative;
@@ -3221,7 +3222,7 @@ ol li:before {
 }
 .page-cheats .ov-accordion > li .accordion-content select {
   background-color: #f2f0ed;
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   width: 100%;
   padding: 5px 10px;
   border: 1px solid #5f5854;
@@ -3230,12 +3231,12 @@ ol li:before {
 }
 .page-cheats .ov-accordion > li .accordion-content select option {
   background-color: #f2f0ed;
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 .page-cheats .ov-accordion > li .accordion-content input[type=text],
 .page-cheats .ov-accordion > li .accordion-content input[type=number] {
   background-color: #f2f0ed;
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   width: 100%;
   padding: 5px 10px;
   border: 1px solid #5f5854;
@@ -3243,7 +3244,7 @@ ol li:before {
   outline: none;
 }
 .page-cheats .ov-accordion > li .accordion-content p.info {
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 0.875rem;
   font-style: italic;
   margin: 10px 0;
@@ -3677,7 +3678,7 @@ ol li:before {
 }
 .page-calculator .ov-accordion > li .accordion-content select {
   background-color: #f2f0ed;
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   width: 100%;
   padding: 5px 10px;
   border: 1px solid #5f5854;
@@ -3686,12 +3687,12 @@ ol li:before {
 }
 .page-calculator .ov-accordion > li .accordion-content select option {
   background-color: #f2f0ed;
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 .page-calculator .ov-accordion > li .accordion-content input[type=text],
 .page-calculator .ov-accordion > li .accordion-content input[type=number] {
   background-color: #f2f0ed;
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   width: 100%;
   padding: 5px 10px;
   border: 1px solid #5f5854;
@@ -3699,7 +3700,7 @@ ol li:before {
   outline: none;
 }
 .page-calculator .ov-accordion > li .accordion-content p.info {
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 0.7rem;
   font-style: italic;
   margin: 1px 0 0;
