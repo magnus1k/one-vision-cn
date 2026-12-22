@@ -1670,7 +1670,7 @@ ol li:before {
 }
 .page-armor .ov-item-list table th:nth-child(5),
 .page-armor .ov-item-list table td:nth-child(5) {
-  width: 20px;
+  width: 32px;
 }
 .page-armor .ov-item-list table th:nth-child(6),
 .page-armor .ov-item-list table td:nth-child(6) {
@@ -1715,7 +1715,7 @@ ol li:before {
   }
   .page-armor .ov-item-list table th:nth-child(5),
   .page-armor .ov-item-list table td:nth-child(5) {
-    width: 25px;
+    width: 46px;
   }
   .page-armor .ov-item-list table th:nth-child(6),
   .page-armor .ov-item-list table td:nth-child(6) {
