@@ -3913,3 +3913,9 @@ ol li:before {
   font-size: 0.85rem;
   overflow-x: auto;
 }
+
+/* Prevent Chinese label wrapping in weapon/armor on-hit effect rows */
+.on-hit td:first-child {
+    white-space: nowrap;
+    padding-right: 6px;
+}

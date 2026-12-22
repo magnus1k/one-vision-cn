@@ -747,7 +747,7 @@ const statusEffects = {
             'effect': '玩家无法控制该单位，且每回合损失一定数量的Goth'
         },
         '8': {
-            'name': '恐慌',
+            'name': '猜疑',
             'effect': '玩家无法控制该单位，会远离友军并拒绝支援<br>攻击与投射魔法回避提升 ' + Math.abs(accuracyScaling[1].defender.prnoia) + '%<br>魔法回避降低 ' + Math.abs(accuracyScaling[21].defender.prnoia) + '%'
         },
         '9': {
@@ -785,7 +785,7 @@ const statusEffects = {
             'effect': '每50 RT受到固定数值的伤害</br><p><small><i>中毒单位免疫睡眠，且中毒伤害会解除魅惑</i></small></p>'
         },
         '17': {
-            'name': '蹒跚',
+            'name': '移动降低',
             'effect': '移动力降低1'
         },
         '18': {
@@ -793,11 +793,11 @@ const statusEffects = {
             'effect': '上下跳跃力降至1且禁用飞行</br>攻击与投射魔法回避降低 ' + Math.abs(accuracyScaling[1].defender.ldn) + '%'
         },
         '19': {
-            'name': '枯萎',
+            'name': 'HP上限降低',
             'effect': '最大HP降低20%'
         },
         '20': {
-            'name': '魔枯',
+            'name': 'MP上限降低',
             'effect': '最大MP降低20%'
         },
         '21': {
@@ -945,27 +945,27 @@ const statusEffects = {
             'effect': '远程命中率降低50%'
         },
         '53': {
-            'name': '魔法精准',
+            'name': '魔法命中提升',
             'effect': '魔法命中率提升 ' + Math.abs(accuracyScaling[21].attacker.spllstrk) + '%'
         },
         '54': {
-            'name': '魔法失准',
+            'name': '魔法命中降低',
             'effect': '魔法命中率降低 ' + Math.abs(accuracyScaling[21].attacker.spllslp) + '%'
         },
         '55': {
-            'name': '闪避强化',
+            'name': '回避提升',
             'effect': '回避率提升 ' + Math.abs(accuracyScaling[1].defender.ddg) + '%'
         },
         '56': {
-            'name': '踉跄',
+            'name': '回避降低',
             'effect': '回避率降低 ' + Math.abs(accuracyScaling[1].defender.stggr) + '%'
         },
         '57': {
-            'name': '魔法护盾',
+            'name': '魔法回避提升',
             'effect': '魔法回避率提升 ' + Math.abs(accuracyScaling[21].defender.wrd) + '%'
         },
         '58': {
-            'name': '恍惚',
+            'name': '魔法回避降低',
             'effect': '魔法回避率降低 ' + Math.abs(accuracyScaling[21].defender.dzd) + '%'
         },
         '59': {
