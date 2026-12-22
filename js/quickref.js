@@ -9,14 +9,23 @@ document.addEventListener('DOMContentLoaded', async function () {
     let data = { characters: [], classes: [] };
     let activeTab = 'characters';
     let activeFilter = 'all';
+    let activeChapter = 'all';
 
     const CHAR_FILTERS = [
-        { id: 'all', label: '全部' },
+        { id: 'all', label: '全部路线' },
         { id: 'L', label: '秩序线 (L)' },
         { id: 'N', label: '中立线 (N)' },
         { id: 'C', label: '混沌线 (C)' },
         { id: 'common', label: '通用路线' },
-        { id: 'CODA', label: 'CODA' },
+    ];
+
+    const CHAR_CHAPTERS = [
+        { id: 'all', label: '全部章节' },
+        { id: 'ch1', label: '第1章' },
+        { id: 'ch2', label: '第2章' },
+        { id: 'ch3', label: '第3章' },
+        { id: 'ch4', label: '第4章' },
+        { id: 'coda', label: 'CODA' },
     ];
 
     const CLASS_FILTERS = [
@@ -36,13 +45,32 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     function renderFilters() {
-        const list = activeTab === 'characters' ? CHAR_FILTERS : CLASS_FILTERS;
-        filtersEl.innerHTML = list.map(f =>
-            `<button type="button" class="ov-cn-chip${activeFilter === f.id ? ' active' : ''}" data-filter="${f.id}">${f.label}</button>`
-        ).join('');
+        if (activeTab === 'characters') {
+            const routeHtml = CHAR_FILTERS.map(f =>
+                `<button type="button" class="ov-cn-chip${activeFilter === f.id ? ' active' : ''}" data-group="route" data-filter="${f.id}">${f.label}</button>`
+            ).join('');
+            const chapterHtml = CHAR_CHAPTERS.map(f =>
+                `<button type="button" class="ov-cn-chip${activeChapter === f.id ? ' active' : ''}" data-group="chapter" data-filter="${f.id}">${f.label}</button>`
+            ).join('');
+            filtersEl.innerHTML =
+                `<div class="ov-cn-filter-row"><span class="ov-cn-filter-label">路线：</span>${routeHtml}</div>` +
+                `<div class="ov-cn-filter-row"><span class="ov-cn-filter-label">章节：</span>${chapterHtml}</div>`;
+        } else {
+            const classHtml = CLASS_FILTERS.map(f =>
+                `<button type="button" class="ov-cn-chip${activeFilter === f.id ? ' active' : ''}" data-group="class" data-filter="${f.id}">${f.label}</button>`
+            ).join('');
+            filtersEl.innerHTML = `<div class="ov-cn-filter-row"><span class="ov-cn-filter-label">筛选：</span>${classHtml}</div>`;
+        }
+
         filtersEl.querySelectorAll('.ov-cn-chip').forEach(btn => {
             btn.addEventListener('click', function () {
-                activeFilter = this.getAttribute('data-filter');
+                const group = this.getAttribute('data-group');
+                const val = this.getAttribute('data-filter');
+                if (group === 'chapter') {
+                    activeChapter = val;
+                } else {
+                    activeFilter = val;
+                }
                 renderFilters();
                 renderTable();
             });
@@ -51,14 +79,18 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     function matchCharFilter(row) {
         const ch = row.chapter || '';
-        if (activeFilter === 'all') return true;
-        if (activeFilter === 'L') return ch.includes('秩序线') || ch.includes('(L');
-        if (activeFilter === 'N') return ch.includes('中立线') || ch.includes('N)');
-        if (activeFilter === 'C') return ch.includes('混沌线') || ch.includes('C)');
-        if (activeFilter === 'CODA') return ch.includes('CODA');
-        if (activeFilter === 'common') {
-            return !ch.includes('秩序线') && !ch.includes('中立线') && !ch.includes('混沌线') && !ch.includes('CODA');
-        }
+        // Route filter
+        if (activeFilter === 'L' && !(ch.includes('秩序线') || ch.includes('(L'))) return false;
+        if (activeFilter === 'N' && !(ch.includes('中立线') || ch.includes('N)'))) return false;
+        if (activeFilter === 'C' && !(ch.includes('混沌线') || ch.includes('C)'))) return false;
+        if (activeFilter === 'common' && (ch.includes('秩序线') || ch.includes('中立线') || ch.includes('混沌线'))) return false;
+        // Chapter filter (note: exclude "CODA 第1章/第2章/第3章" when filtering main chapters 1-3)
+        const mainOnly = ch.replace(/CODA\s*第\d章/g, '');
+        if (activeChapter === 'ch1' && !mainOnly.includes('第1章')) return false;
+        if (activeChapter === 'ch2' && !mainOnly.includes('第2章')) return false;
+        if (activeChapter === 'ch3' && !mainOnly.includes('第3章')) return false;
+        if (activeChapter === 'ch4' && !mainOnly.includes('第4章')) return false;
+        if (activeChapter === 'coda' && !ch.includes('CODA')) return false;
         return true;
     }
 
@@ -135,6 +167,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         btn.addEventListener('click', function () {
             activeTab = this.getAttribute('data-tab');
             activeFilter = 'all';
+            activeChapter = 'all';
             tabButtons.forEach(b => b.classList.toggle('active', b === this));
             renderFilters();
             renderTable();

@@ -4061,13 +4061,13 @@ ol li:before {
 }
 .ov-cn-toolbar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .ov-cn-search {
-  flex: 1 1 260px;
+  width: 100%;
+  max-width: 520px;
   padding: 8px 12px;
   border: 1px solid #8a827c;
   border-radius: 4px;
@@ -4077,8 +4077,20 @@ ol li:before {
 }
 .ov-cn-filters {
   display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ov-cn-filter-row {
+  display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
+}
+.ov-cn-filter-label {
+  font-size: 0.86rem;
+  font-weight: bold;
+  color: #5f5854;
+  min-width: 44px;
 }
 .ov-cn-chip {
   padding: 6px 12px;
