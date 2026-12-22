@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     let selectedRoutes = new Set();
     let selectedChapters = new Set();
     let selectedClassFilters = new Set();
+    let selectedClassChapters = new Set();
 
     const CHAR_FILTERS = [
         { id: 'all', label: '全部路线' },
@@ -30,11 +31,22 @@ document.addEventListener('DOMContentLoaded', async function () {
     ];
 
     const CLASS_FILTERS = [
-        { id: 'all', label: '全部' },
+        { id: 'all', label: '全部来源' },
         { id: 'shop', label: '商店购买' },
         { id: 'craft', label: '合成配方' },
         { id: 'drop', label: '敌人掉落' },
+        { id: 'steal', label: '偷窃获得' },
         { id: 'trait', label: '有移动特性' },
+    ];
+
+    const CLASS_CHAPTERS = [
+        { id: 'all', label: '全部章节' },
+        { id: 'ch1', label: '第1章' },
+        { id: 'ch2', label: '第2章' },
+        { id: 'ch3', label: '第3章' },
+        { id: 'ch4', label: '第4章' },
+        { id: 'coda', label: 'CODA' },
+        { id: 'other', label: '其他/合成' },
     ];
 
     function escapeHtml(str) {
@@ -74,7 +86,12 @@ document.addEventListener('DOMContentLoaded', async function () {
             const classHtml = CLASS_FILTERS.map(f =>
                 `<button type="button" class="ov-cn-chip${isActive(selectedClassFilters, f.id) ? ' active' : ''}" data-group="class" data-filter="${f.id}">${f.label}</button>`
             ).join('');
-            filtersEl.innerHTML = `<div class="ov-cn-filter-row"><span class="ov-cn-filter-label">筛选：</span>${classHtml}</div>`;
+            const classChHtml = CLASS_CHAPTERS.map(f =>
+                `<button type="button" class="ov-cn-chip${isActive(selectedClassChapters, f.id) ? ' active' : ''}" data-group="classChapter" data-filter="${f.id}">${f.label}</button>`
+            ).join('');
+            filtersEl.innerHTML =
+                `<div class="ov-cn-filter-row"><span class="ov-cn-filter-label">来源：</span>${classHtml}</div>` +
+                `<div class="ov-cn-filter-row"><span class="ov-cn-filter-label">章节：</span>${classChHtml}</div>`;
         }
 
         filtersEl.querySelectorAll('.ov-cn-chip').forEach(btn => {
@@ -85,6 +102,8 @@ document.addEventListener('DOMContentLoaded', async function () {
                     toggleSet(selectedRoutes, val);
                 } else if (group === 'chapter') {
                     toggleSet(selectedChapters, val);
+                } else if (group === 'classChapter') {
+                    toggleSet(selectedClassChapters, val);
                 } else {
                     toggleSet(selectedClassFilters, val);
                 }
@@ -135,18 +154,43 @@ document.addEventListener('DOMContentLoaded', async function () {
         if (id === 'shop') return ob.includes('商店购买');
         if (id === 'craft') return ob.includes('合成配方');
         if (id === 'drop') return ob.includes('敌人掉落');
+        if (id === 'steal') return ob.includes('偷窃获得');
         if (id === 'trait') return Boolean(tr && tr !== '—' && tr !== '-');
         return true;
     }
 
+    function matchSingleClassChapter(ob, mainOnly, id) {
+        if (id === 'ch1') return mainOnly.includes('第1章');
+        if (id === 'ch2') return mainOnly.includes('第2章');
+        if (id === 'ch3') return mainOnly.includes('第3章');
+        if (id === 'ch4') return mainOnly.includes('第4章');
+        if (id === 'coda') return ob.includes('CODA');
+        if (id === 'other') {
+            return !mainOnly.includes('第1章') && !mainOnly.includes('第2章') &&
+                !mainOnly.includes('第3章') && !mainOnly.includes('第4章') && !ob.includes('CODA');
+        }
+        return true;
+    }
+
     function matchClassFilter(row) {
-        if (selectedClassFilters.size === 0) return true;
         const ob = row.obtain || '';
         const tr = row.trait || '';
-        for (const id of selectedClassFilters) {
-            if (matchSingleClassFilter(ob, tr, id)) return true;
+        if (selectedClassFilters.size > 0) {
+            let ok = false;
+            for (const id of selectedClassFilters) {
+                if (matchSingleClassFilter(ob, tr, id)) { ok = true; break; }
+            }
+            if (!ok) return false;
         }
-        return false;
+        if (selectedClassChapters.size > 0) {
+            const mainOnly = ob.replace(/CODA\s*第\d章/g, '');
+            let ok = false;
+            for (const id of selectedClassChapters) {
+                if (matchSingleClassChapter(ob, mainOnly, id)) { ok = true; break; }
+            }
+            if (!ok) return false;
+        }
+        return true;
     }
 
     function renderTable() {
@@ -213,6 +257,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             selectedRoutes.clear();
             selectedChapters.clear();
             selectedClassFilters.clear();
+            selectedClassChapters.clear();
             tabButtons.forEach(b => b.classList.toggle('active', b === this));
             renderFilters();
             renderTable();
