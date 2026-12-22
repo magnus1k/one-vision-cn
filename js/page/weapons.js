@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 let range = document.createElement('td');
                     range.textContent = item.mnr === item.mxr ? item.mnr : (item.mnr + '-' + item.mxr);
                 let hands = document.createElement('td');
-                    hands.textContent = item.hnd + 1;
+                    hands.textContent = item.hnd === 0 ? '单' : '双';
                 let level = document.createElement('td');
                     level.textContent = item.lvlreq;
                 tr.append(type, name, atk, dbon, rt, wt, range, ele, hands, level);
