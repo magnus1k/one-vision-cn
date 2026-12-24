@@ -1024,7 +1024,7 @@
   },
   {
     "id": 93,
-    "name": "巨剑",
+    "name": "双手巨剑",
     "obtained": "Buy in common or Palace of the Dead shop after the second part of Chapter 3",
     "craftbk": 0,
     "ing1": 0,
@@ -1229,7 +1229,7 @@
     "ing2": 0,
     "ing3": 0,
     "ing4": 0,
-    "obtained_zh": "掉落：桑布朗萨遗迹·浮游遗迹 #8的鹰人剑圣"
+    "obtained_zh": "掉落：桑布朗萨遗迹·浮游遗迹 #8的鹰人剑豪"
   },
   {
     "id": 112,
@@ -3532,7 +3532,7 @@
   },
   {
     "id": 321,
-    "name": "复合弓",
+    "name": "压层弓",
     "obtained": "Craft with Ranged Combat II",
     "craftbk": 1571,
     "ing1": 320,
@@ -4467,7 +4467,7 @@
   },
   {
     "id": 406,
-    "name": "纹章盾",
+    "name": "斗盾",
     "obtained": "Buy in common or Palace of the Dead shop after beating Hagia Banhamuba in Chapter 4",
     "craftbk": 0,
     "ing1": 0,
@@ -5292,7 +5292,7 @@
   },
   {
     "id": 481,
-    "name": "幻影斗篷",
+    "name": "魅影斗篷",
     "obtained": "Craft with Body Armor Enchiridion",
     "craftbk": 1587,
     "ing1": 468,
@@ -5783,7 +5783,7 @@
     "ing2": 0,
     "ing3": 0,
     "ing4": 0,
-    "obtained_zh": "掉落：死者宫殿 B9 层的鹰人剑圣"
+    "obtained_zh": "掉落：死者宫殿 B9 层的鹰人剑豪"
   },
   {
     "id": 526,
@@ -9692,7 +9692,7 @@
   },
   {
     "id": 1220,
-    "name": "净化咒文书",
+    "name": "洁净咒文书",
     "obtained": "Buy in common or Palace of the Dead shop after the start of Chapter 2",
     "craftbk": 0,
     "ing1": 0,
@@ -11936,7 +11936,7 @@
   },
   {
     "id": 1424,
-    "name": "剑圣证",
+    "name": "剑豪证",
     "obtained": "Buy in any shop after the start of Chapter 3 | Dropped by Human Blademaiden in Chapter 2 Phorampa #4 - Phorampa's Doorstep (level <14)",
     "craftbk": 0,
     "ing1": 0,
@@ -11976,7 +11976,7 @@
     "ing2": 0,
     "ing3": 0,
     "ing4": 0,
-    "obtained_zh": "在任意商店购买（第3章开始后） | 掉落：戈尔博扎平原（随机战，等级<13）的鹰人盗贼（短剑）、第2章·弗兰帕大森林 #2「雪融溪流」（等级<14）的鹰人盗贼（副武器）"
+    "obtained_zh": "在任意商店购买（第3章开始后） | 掉落：戈尔博扎平原（随机战，等级<13）的鹰人盗贼（短剑）、第2章·弗兰帕大森林 #2「雪融溪流」（等级<14）的鹰人盗贼（随身武器）"
   },
   {
     "id": 1428,
@@ -13362,7 +13362,7 @@
     "ing2": 0,
     "ing3": 0,
     "ing4": 0,
-    "obtained_zh": "掉落：海贼墓场 #4「光影之谷」的鹰人剑圣"
+    "obtained_zh": "掉落：海贼墓场 #4「光影之谷」的鹰人剑豪"
   },
   {
     "id": 1554,

@@ -397,7 +397,7 @@ const itemTypes = {
         'icon2': 'img/icons/equip-instrument.png'
     },
     '177': {
-        'name': '投掷/副武器',
+        'name': '投掷/随身武器',
         'icon1': 'img/icons/equip-sidearm.png',
         'icon2': 'img/icons/equip-throwing.png'
     },
@@ -1634,7 +1634,7 @@ const abilityType = {
         'name': '必杀技'
     },
     '40': {
-        'name': '投掷/副武器必杀技',
+        'name': '投掷/随身武器必杀技',
         'icon': 'img/icons/equip-sidearm.png'
     },
     '41': {
@@ -1809,7 +1809,7 @@ const skillPassives = {
         'insert1': '乐器'
     },
     '17': {
-        'insert1': '投掷/副武器'
+        'insert1': '投掷/随身武器'
     },
     '18': {
         'insert1': '弓'
