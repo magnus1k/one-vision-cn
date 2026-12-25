@@ -6018,7 +6018,7 @@
   },
   {
     "id": 547,
-    "name": "敏速指轮",
+    "name": "敏捷之戒",
     "obtained": "Craft with Jewelry I",
     "craftbk": 1590,
     "ing1": 537,
@@ -6029,7 +6029,7 @@
   },
   {
     "id": 548,
-    "name": "迅捷之印",
+    "name": "敏捷之印",
     "obtained": "Craft with Jewelry II",
     "craftbk": 1591,
     "ing1": 547,
@@ -6062,7 +6062,7 @@
   },
   {
     "id": 551,
-    "name": "智慧指轮",
+    "name": "智力之戒",
     "obtained": "Craft with Jewelry I",
     "craftbk": 1590,
     "ing1": 537,
@@ -10462,7 +10462,7 @@
   },
   {
     "id": 1290,
-    "name": "生命咒文书",
+    "name": "治疗咒文书",
     "obtained": "Buy in common or Palace of the Dead shop after the start of Chapter 1",
     "craftbk": 0,
     "ing1": 0,
@@ -10473,7 +10473,7 @@
   },
   {
     "id": 1291,
-    "name": "生命Ⅱ咒文书",
+    "name": "治疗Ⅱ咒文书",
     "obtained": "Dropped by Female Nephalem in San Bronsa - Floating Ruins #5",
     "craftbk": 0,
     "ing1": 0,
@@ -10506,7 +10506,7 @@
   },
   {
     "id": 1294,
-    "name": "全体生命咒文书",
+    "name": "群体治疗咒文书",
     "obtained": "Buy in common or Palace of the Dead shop after the start of Chapter 2",
     "craftbk": 0,
     "ing1": 0,
@@ -10517,7 +10517,7 @@
   },
   {
     "id": 1295,
-    "name": "全体生命Ⅱ咒文书",
+    "name": "群体治疗Ⅱ咒文书",
     "obtained": "Dropped by Hawkman Cleric in San Bronsa - Floating Ruins #12",
     "craftbk": 0,
     "ing1": 0,
@@ -10539,7 +10539,7 @@
   },
   {
     "id": 1297,
-    "name": "灵气生命咒文书",
+    "name": "广域治疗咒文书",
     "obtained": "Dropped by Cherub in Pirate's Graveyard #8 - Wonder's Hollow",
     "craftbk": 0,
     "ing1": 0,
@@ -12552,7 +12552,7 @@
   },
   {
     "id": 1480,
-    "name": "钢錠",
+    "name": "铁锭",
     "obtained": "Craft with Codex of Ores",
     "craftbk": 1593,
     "ing1": 1463,
@@ -12585,7 +12585,7 @@
   },
   {
     "id": 1483,
-    "name": "铁錠",
+    "name": "钢锭",
     "obtained": "Craft with Codex of Ores",
     "craftbk": 1593,
     "ing1": 1472,
