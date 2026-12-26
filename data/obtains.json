@@ -8082,7 +8082,7 @@
     "ing2": 0,
     "ing3": 0,
     "ing4": 0,
-    "obtained_zh": "掉落：弗兰帕大森林或海贼墓场的诡术师/梦魇魔 | 偷取：弗兰帕大森林或海贼墓场的诡术师/梦魇魔、终盘区域的高等级魔道士/女术士"
+    "obtained_zh": "掉落：弗兰帕大森林或海贼墓场的诡术师/梦魇魔 | 偷取：弗兰帕大森林或海贼墓场的诡术师/梦魇魔、终盘区域的高等级魔道士/魔女"
   },
   {
     "id": 1074,
@@ -12013,7 +12013,7 @@
   },
   {
     "id": 1431,
-    "name": "死灵法师证",
+    "name": "尸术士证",
     "obtained": "Craft with Forgery | Craft with Forgery | Dropped by some Necromancers | Stolen from Nybeth in Chapter 1 optional battle - Quadriga Fort, Human Necromancers in Chapter 2 Phorampa #7 - The Feral Shore, Nybeth in Chapter 4 Chaos optional battle - Golyat during Cressida sidequest, Necromancers",
     "craftbk": 1597,
     "ing1": 1508,
@@ -12310,7 +12310,7 @@
   },
   {
     "id": 1458,
-    "name": "萨满证",
+    "name": "巫女证",
     "obtained": "Obtained in Chapter 4 after completing the Six Temples quest | Dropped by Temple Guardians in Temples #7 - Sanctum random battle",
     "craftbk": 0,
     "ing1": 0,
